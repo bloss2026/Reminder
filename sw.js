@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "remindr-cache-v2";
+const CACHE_NAME = "remindr-cache-v3";
 
 const APP_SHELL = [
     "./",
@@ -20,8 +20,8 @@ const APP_SHELL = [
     "./js/storage.js",
     "./js/ui.js",
 
-    "./assets/icons/icon-192.png",
-    "./assets/icons/icon-512.png"
+    "./assets/icons/icon-192.svg",
+    "./assets/icons/icon-512.svg"
 ];
 
 
@@ -138,8 +138,8 @@ self.addEventListener("push", event => {
 
     const options = {
         body: payload.body || "Du hast eine neue Erinnerung.",
-        icon: "./assets/icons/icon-192.png",
-        badge: "./assets/icons/icon-192.png",
+        icon: "./assets/icons/icon-192.svg",
+        badge: "./assets/icons/icon-192.svg",
         tag: payload.tag || "remindr-push",
         renotify: false,
         data: {

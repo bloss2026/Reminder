@@ -244,8 +244,8 @@ export async function showLocalNotification({
     body = "Du hast eine neue Erinnerung.",
     tag = "remindr-notification",
     url = "./index.html",
-    icon = "./assets/icons/icon-192.png",
-    badge = "./assets/icons/icon-192.png",
+    icon = "./assets/icons/icon-192.svg",
+    badge = "./assets/icons/icon-192.svg",
     data = {}
 } = {}) {
 
