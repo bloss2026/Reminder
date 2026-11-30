@@ -1,0 +1,627 @@
+
+/* =========================================================
+   REMINDR – CINEMATIC ANIMATIONS
+   Datei: css/animations.css
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. Grundlegende Animationen
+   --------------------------------------------------------- */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes scaleOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+}
+
+/* ---------------------------------------------------------
+   2. Cinematic Hintergrund
+   --------------------------------------------------------- */
+
+@keyframes ambientGlow {
+    0% {
+        transform: translate3d(-4%, -3%, 0) scale(1);
+        opacity: 0.65;
+    }
+
+    50% {
+        transform: translate3d(4%, 3%, 0) scale(1.12);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate3d(-4%, -3%, 0) scale(1);
+        opacity: 0.65;
+    }
+}
+
+@keyframes backgroundShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes lightPulse {
+    0%,
+    100% {
+        opacity: 0.35;
+        filter: blur(0);
+    }
+
+    50% {
+        opacity: 0.85;
+        filter: blur(2px);
+    }
+}
+
+/* ---------------------------------------------------------
+   3. Leuchtende Elemente
+   --------------------------------------------------------- */
+
+@keyframes neonPulse {
+    0%,
+    100% {
+        box-shadow:
+            0 0 8px rgba(22, 141, 255, 0.12),
+            0 0 20px rgba(22, 141, 255, 0.08);
+    }
+
+    50% {
+        box-shadow:
+            0 0 16px rgba(22, 141, 255, 0.3),
+            0 0 38px rgba(56, 228, 237, 0.15);
+    }
+}
+
+@keyframes cyanGlow {
+    0%,
+    100% {
+        text-shadow:
+            0 0 8px rgba(56, 228, 237, 0.15);
+    }
+
+    50% {
+        text-shadow:
+            0 0 18px rgba(56, 228, 237, 0.65),
+            0 0 34px rgba(22, 141, 255, 0.25);
+    }
+}
+
+@keyframes borderGlow {
+    0%,
+    100% {
+        border-color: rgba(22, 141, 255, 0.2);
+    }
+
+    50% {
+        border-color: rgba(56, 228, 237, 0.55);
+    }
+}
+
+/* ---------------------------------------------------------
+   4. Schwebende Elemente
+   --------------------------------------------------------- */
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatSlow {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform: translate3d(0, -14px, 0);
+    }
+
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes rotateSlow {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------------------------------------------------------
+   5. Ladeanimationen
+   --------------------------------------------------------- */
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes loadingPulse {
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scale(0.85);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes loadingBar {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(250%);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -500px 0;
+    }
+
+    100% {
+        background-position: 500px 0;
+    }
+}
+
+/* ---------------------------------------------------------
+   6. Benachrichtigungen
+   --------------------------------------------------------- */
+
+@keyframes notificationIn {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(-3px) scale(1.01);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes notificationOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@keyframes bellRing {
+    0% {
+        transform: rotate(0);
+    }
+
+    15% {
+        transform: rotate(15deg);
+    }
+
+    30% {
+        transform: rotate(-15deg);
+    }
+
+    45% {
+        transform: rotate(12deg);
+    }
+
+    60% {
+        transform: rotate(-8deg);
+    }
+
+    75% {
+        transform: rotate(4deg);
+    }
+
+    100% {
+        transform: rotate(0);
+    }
+}
+
+@keyframes badgePop {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    75% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ---------------------------------------------------------
+   7. Modale Fenster
+   --------------------------------------------------------- */
+
+@keyframes modalBackdropIn {
+    from {
+        opacity: 0;
+        backdrop-filter: blur(0);
+    }
+
+    to {
+        opacity: 1;
+        backdrop-filter: blur(8px);
+    }
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ---------------------------------------------------------
+   8. Reminder-Karten
+   --------------------------------------------------------- */
+
+@keyframes reminderIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes reminderComplete {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.65;
+        transform: scale(0.98);
+    }
+
+    100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+}
+
+/* ---------------------------------------------------------
+   9. Animationen auf UI-Elementen
+   --------------------------------------------------------- */
+
+.app-sidebar {
+    animation: slideRight 0.55s ease both;
+}
+
+.topbar {
+    animation: slideDown 0.55s ease both;
+}
+
+.dashboard-header,
+.dashboard-stats,
+.dashboard-content {
+    animation: slideUp 0.65s ease both;
+}
+
+.stat-card {
+    animation: scaleIn 0.5s ease both;
+}
+
+.stat-card:nth-child(2) {
+    animation-delay: 0.06s;
+}
+
+.stat-card:nth-child(3) {
+    animation-delay: 0.12s;
+}
+
+.stat-card:nth-child(4) {
+    animation-delay: 0.18s;
+}
+
+.reminder-card {
+    animation: reminderIn 0.4s ease both;
+}
+
+.modal-overlay {
+    animation: modalBackdropIn 0.25s ease both;
+}
+
+.modal,
+.modal-content {
+    animation: modalIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.toast {
+    animation: notificationIn 0.35s ease both;
+}
+
+.toast.removing {
+    animation: notificationOut 0.25s ease forwards;
+}
+
+/* ---------------------------------------------------------
+   10. Interaktive Hover-Effekte
+   --------------------------------------------------------- */
+
+button,
+.nav-item,
+.category-item,
+.reminder-card,
+.stat-card,
+.quick-action {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.nav-item,
+.category-item {
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.reminder-card,
+.stat-card,
+.quick-action {
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+    .reminder-card:hover,
+    .stat-card:hover,
+    .quick-action:hover {
+        transform: translateY(-3px);
+    }
+
+    .nav-item:hover {
+        transform: translateX(3px);
+    }
+}
+
+/* ---------------------------------------------------------
+   11. Statusanzeigen
+   --------------------------------------------------------- */
+
+.status-dot {
+    animation: lightPulse 2.5s ease-in-out infinite;
+}
+
+.connection-status.online .status-dot {
+    animation: neonPulse 2s ease-in-out infinite;
+}
+
+.notification-button.has-notifications .notification-icon {
+    animation: bellRing 0.8s ease;
+}
+
+.notification-badge {
+    animation: badgePop 0.3s ease both;
+}
+
+/* ---------------------------------------------------------
+   12. Ladezustände
+   --------------------------------------------------------- */
+
+.loading-spinner {
+    animation: spin 0.8s linear infinite;
+}
+
+.loading-dot {
+    animation: loadingPulse 1.2s ease-in-out infinite;
+}
+
+.loading-dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.loading-dot:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.loading-progress::after {
+    animation: loadingBar 1.5s ease-in-out infinite;
+}
+
+.skeleton {
+    background-size: 1000px 100%;
+    animation: shimmer 1.8s linear infinite;
+}
+
+/* ---------------------------------------------------------
+   13. Fokus- und Barrierefreiheit
+   --------------------------------------------------------- */
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid rgba(56, 228, 237, 0.8);
+    outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------
+   14. Mobile Animationen
+   --------------------------------------------------------- */
+
+@media (max-width: 760px) {
+    .app-sidebar {
+        animation: slideUp 0.35s ease both;
+    }
+
+    .modal {
+        animation: slideUp 0.3s ease both;
+    }
+
+    .reminder-card,
+    .stat-card {
+        animation-duration: 0.35s;
+    }
+}
+
+/* ---------------------------------------------------------
+   15. Reduzierte Bewegung
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

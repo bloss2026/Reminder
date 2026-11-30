@@ -1,0 +1,1292 @@
+/* =========================================================
+   REMINDR – COMPONENT DESIGN
+   Datei: css/components.css
+   ========================================================= */
+
+
+/* =========================================================
+   REMINDER CARDS
+   ========================================================= */
+
+.reminder-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.reminder-card::before {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    top: 15%;
+    bottom: 15%;
+
+    width: 3px;
+
+    background: var(--blue);
+    border-radius: 5px;
+
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.reminder-card:hover::before {
+    opacity: 1;
+}
+
+.reminder-card.priority-high::before {
+    background: var(--orange);
+    opacity: 1;
+}
+
+.reminder-card.priority-urgent::before {
+    background: var(--red);
+    opacity: 1;
+}
+
+.reminder-card.overdue,
+.reminder-card.is-overdue {
+    border-color: rgba(251,113,133,0.22);
+}
+
+.reminder-card.overdue .reminder-time,
+.reminder-card.is-overdue .reminder-time {
+    color: var(--red);
+}
+
+.reminder-card.completed,
+.reminder-card.is-completed {
+    opacity: 0.55;
+}
+
+.reminder-card.completed h3,
+.reminder-card.is-completed .reminder-details strong {
+    text-decoration: line-through;
+}
+
+.reminder-card-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+}
+
+.reminder-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.reminder-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.reminder-title-row h3 {
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.reminder-check {
+    width: 22px;
+    height: 22px;
+
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    border: 1px solid #53677f;
+    border-radius: 7px;
+
+    background: transparent;
+    color: white;
+    font-size: 12px;
+}
+
+.reminder-check.checked {
+    background: var(--green);
+    border-color: var(--green);
+}
+
+.reminder-more {
+    width: 28px;
+    height: 28px;
+
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.reminder-more:hover {
+    color: white;
+    background: rgba(255,255,255,0.08);
+}
+
+.reminder-card-actions {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.reminder-card.actions-open .reminder-card-actions {
+    display: flex;
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 10px;
+    margin-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+
+/* =========================================================
+   REMINDER ACTIONS
+   ========================================================= */
+
+.reminder-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.reminder-action {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 10px;
+
+    display: inline-grid;
+    place-items: center;
+
+    background: rgba(255,255,255,0.04);
+    color: var(--muted-light);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-size: 11px;
+
+    transition: all 0.2s ease;
+}
+
+.reminder-action:hover {
+    color: white;
+    background: rgba(255,255,255,0.08);
+}
+
+.reminder-action.delete:hover,
+.reminder-action[data-action="delete"]:hover {
+    color: var(--red);
+    border-color: rgba(251,113,133,0.35);
+    background: rgba(251,113,133,0.10);
+}
+
+
+/* =========================================================
+   REMINDERS TOOLBAR, SEARCH & ACTIVE CATEGORY
+   ========================================================= */
+
+.reminders-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.reminders-toolbar .filter-bar {
+    margin-bottom: 0;
+}
+
+.search-box {
+    min-width: 220px;
+    flex: 1 1 240px;
+    max-width: 360px;
+}
+
+.search-box input[type="search"] {
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(5, 15, 28, 0.75);
+    color: var(--text);
+    font-size: 12px;
+}
+
+.search-box input[type="search"]:focus {
+    outline: none;
+    border-color: var(--cyan);
+}
+
+.active-category-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-active);
+    background: rgba(56, 228, 237, 0.06);
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   BADGES
+   ========================================================= */
+
+.priority-badge,
+.category-badge,
+.shared-badge,
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 4px 8px;
+
+    border-radius: 7px;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.priority-badge.normal,
+.priority-badge.priority-normal,
+.priority-badge.priority-medium {
+    color: var(--blue-light);
+    background: rgba(22,141,255,0.10);
+}
+
+.priority-badge.high,
+.priority-badge.priority-high {
+    color: var(--orange);
+    background: rgba(251,146,60,0.10);
+}
+
+.priority-badge.urgent,
+.priority-badge.priority-urgent {
+    color: var(--red);
+    background: rgba(251,113,133,0.10);
+}
+
+.category-badge.personal {
+    color: var(--blue-light);
+    background: rgba(22,141,255,0.10);
+}
+
+.category-badge.work {
+    color: var(--cyan);
+    background: rgba(56,228,237,0.10);
+}
+
+.category-badge.private {
+    color: var(--purple);
+    background: rgba(167,139,250,0.10);
+}
+
+.category-badge.important {
+    color: var(--orange);
+    background: rgba(251,146,60,0.10);
+}
+
+.shared-badge {
+    color: var(--cyan);
+    background: rgba(56,228,237,0.10);
+}
+
+.status-badge.completed {
+    color: var(--green);
+    background: rgba(52,211,153,0.10);
+}
+
+.status-badge.pending {
+    color: var(--orange);
+    background: rgba(251,146,60,0.10);
+}
+
+.status-badge.overdue {
+    color: var(--red);
+    background: rgba(251,113,133,0.10);
+}
+
+
+/* =========================================================
+   REMINDER META INFORMATION
+   ========================================================= */
+
+.reminder-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 9px;
+}
+
+.reminder-meta span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.reminder-overdue-label {
+    color: var(--red) !important;
+    font-weight: 700;
+}
+
+.reminder-description {
+    margin-top: 7px;
+
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.reminder-owner {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-top: 9px;
+}
+
+.reminder-owner-avatar {
+    width: 23px;
+    height: 23px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        var(--blue),
+        var(--purple)
+    );
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.reminder-owner small {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   REPEAT INDICATOR
+   ========================================================= */
+
+.repeat-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    color: var(--cyan);
+    font-size: 9px;
+}
+
+.repeat-indicator::before {
+    content: "↻";
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   CALENDAR EXTENSIONS
+   ========================================================= */
+
+.calendar-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.calendar-view-switch {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.calendar-weekday {
+    padding: 10px 4px;
+
+    color: var(--muted);
+
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.calendar-day {
+    position: relative;
+    min-width: 0;
+}
+
+.calendar-day-indicator {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 999px;
+    background: rgba(56, 228, 237, 0.16);
+    color: var(--cyan);
+
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.calendar-day.has-high-priority {
+    border-color: rgba(251, 146, 60, 0.30);
+}
+
+.calendar-day.has-urgent-priority {
+    border-color: rgba(251, 113, 133, 0.40);
+}
+
+.calendar-day.today .calendar-day-number {
+    display: grid;
+    place-items: center;
+
+    width: 24px;
+    height: 24px;
+
+    margin: -4px 0 0 -4px;
+
+    background: var(--blue);
+    color: white;
+
+    border-radius: 50%;
+}
+
+.calendar-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.calendar-details h3 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.calendar-details:empty {
+    display: none;
+}
+
+.calendar-empty-state {
+    padding: 18px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.calendar-reminder-item {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 13px 15px;
+
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    color: var(--text);
+    text-align: left;
+}
+
+.calendar-reminder-item:hover {
+    background: rgba(22, 141, 255, 0.09);
+    border-color: var(--border-active);
+}
+
+.calendar-reminder-time {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.calendar-reminder-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.calendar-reminder-priority {
+    padding: 4px 8px;
+    border-radius: 7px;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.calendar-reminder-priority.priority-normal,
+.calendar-reminder-priority.priority-medium {
+    color: var(--blue-light);
+    background: rgba(22, 141, 255, 0.12);
+}
+
+.calendar-reminder-priority.priority-high {
+    color: var(--orange);
+    background: rgba(251, 146, 60, 0.12);
+}
+
+.calendar-reminder-priority.priority-urgent {
+    color: var(--red);
+    background: rgba(251, 113, 133, 0.12);
+}
+
+
+/* =========================================================
+   CALENDAR WEEK & DAY VIEWS
+   ========================================================= */
+
+.calendar-week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+}
+
+.calendar-week-column {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 260px;
+
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.calendar-week-column.today {
+    border-color: var(--blue);
+}
+
+.calendar-week-column.selected {
+    border-color: var(--cyan);
+    background: rgba(22, 141, 255, 0.06);
+}
+
+.calendar-week-header {
+    width: 100%;
+    min-height: auto;
+    padding: 10px 8px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.calendar-week-dayname {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.calendar-week-events {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    flex: 1;
+}
+
+.calendar-week-empty {
+    margin: auto;
+    color: var(--muted);
+    font-size: 12px;
+    opacity: 0.5;
+}
+
+.calendar-week-event {
+    width: 100%;
+    padding: 7px 8px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+
+    border-radius: 8px;
+    border-left: 3px solid var(--blue);
+    background: rgba(22, 141, 255, 0.12);
+
+    color: var(--text);
+    text-align: left;
+}
+
+.calendar-week-event:hover {
+    background: rgba(22, 141, 255, 0.22);
+}
+
+.calendar-week-event.priority-high {
+    border-left-color: var(--orange);
+    background: rgba(251, 146, 60, 0.14);
+}
+
+.calendar-week-event.priority-urgent {
+    border-left-color: var(--red);
+    background: rgba(251, 113, 133, 0.15);
+}
+
+.calendar-week-event-time {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--cyan);
+}
+
+.calendar-week-event-title {
+    width: 100%;
+    font-size: 11px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.calendar-day-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.calendar-day-strip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.calendar-day-pill {
+    min-height: auto;
+    padding: 8px 4px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    border-radius: 12px;
+}
+
+.calendar-day-pill-name {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.calendar-day-pill-num {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 14px;
+}
+
+.calendar-allday-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(56, 228, 237, 0.06);
+    border: 1px solid var(--border-active);
+}
+
+.calendar-allday-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--cyan);
+    text-transform: uppercase;
+}
+
+.calendar-timeline-slots {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.calendar-timeline-row {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    min-height: 46px;
+    border-bottom: 1px solid var(--border);
+}
+
+.calendar-timeline-row:last-child {
+    border-bottom: none;
+}
+
+.calendar-timeline-hour {
+    padding: 10px 10px 0 0;
+    text-align: right;
+    font-size: 11px;
+    color: var(--muted);
+    border-right: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.calendar-timeline-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px 10px;
+}
+
+.calendar-timeline-event {
+    width: 100%;
+    padding: 9px 12px;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+
+    border-radius: 10px;
+    border-left: 3px solid var(--blue);
+    background: rgba(22, 141, 255, 0.14);
+
+    color: var(--text);
+    text-align: left;
+}
+
+.calendar-timeline-event:hover {
+    background: rgba(22, 141, 255, 0.24);
+}
+
+.calendar-timeline-event.priority-high {
+    border-left-color: var(--orange);
+    background: rgba(251, 146, 60, 0.15);
+}
+
+.calendar-timeline-event.priority-urgent {
+    border-left-color: var(--red);
+    background: rgba(251, 113, 133, 0.16);
+}
+
+.calendar-timeline-event-time {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cyan);
+}
+
+.calendar-timeline-event-title {
+    font-size: 12px;
+}
+
+.calendar-timeline-event-desc {
+    width: 100%;
+    font-size: 11px;
+    color: var(--muted-light);
+}
+
+
+/* =========================================================
+   MODAL EXTENSIONS
+   ========================================================= */
+
+.modal {
+    position: relative;
+}
+
+.modal::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--cyan),
+        transparent
+    );
+
+    opacity: 0.6;
+}
+
+.modal-header {
+    position: relative;
+}
+
+.modal-overlay.open .modal,
+.modal-overlay.active .modal {
+    animation: modalEnter 0.3s ease both;
+}
+
+.modal-overlay.closing .modal {
+    animation: modalExit 0.2s ease both;
+}
+
+
+/* =========================================================
+   FORM COMPONENTS
+   ========================================================= */
+
+.form-group {
+    position: relative;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.form-group input:hover,
+.form-group textarea:hover,
+.form-group select:hover {
+    border-color: rgba(148,180,220,0.28);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    background: rgba(5,15,28,0.95);
+}
+
+.form-group input:invalid:not(:placeholder-shown) {
+    border-color: rgba(251,113,133,0.55);
+}
+
+.form-group input:valid:not(:placeholder-shown) {
+    border-color: rgba(52,211,153,0.35);
+}
+
+.form-group input[type="date"],
+.form-group input[type="time"] {
+    color-scheme: dark;
+}
+
+
+/* =========================================================
+   FORM CHECKBOX / OPTIONS
+   ========================================================= */
+
+.form-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px;
+
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+
+    border-radius: 11px;
+
+    color: var(--muted-light);
+    font-size: 11px;
+}
+
+.form-option input {
+    accent-color: var(--blue);
+}
+
+
+/* =========================================================
+   SHARED WORKSPACE
+   ========================================================= */
+
+.shared-item {
+    position: relative;
+    transition: all 0.25s ease;
+}
+
+.shared-item:hover {
+    border-color: var(--border-active);
+    background: rgba(56,228,237,0.035);
+}
+
+.shared-item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.shared-item-content strong {
+    display: block;
+    font-size: 12px;
+}
+
+.shared-item-content small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.shared-participants {
+    display: flex;
+    align-items: center;
+}
+
+.participant-avatar {
+    width: 27px;
+    height: 27px;
+
+    display: grid;
+    place-items: center;
+
+    margin-left: -5px;
+
+    border: 2px solid var(--surface);
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #168dff,
+        #8b5cf6
+    );
+
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.participant-avatar:first-child {
+    margin-left: 0;
+}
+
+
+/* =========================================================
+   PUSH NOTIFICATION STATUS
+   ========================================================= */
+
+.push-status-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 15px;
+
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.push-status-icon {
+    width: 40px;
+    height: 40px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+
+    background: rgba(22,141,255,0.12);
+    color: var(--blue-light);
+
+    font-size: 18px;
+}
+
+.push-status-card strong {
+    display: block;
+    font-size: 12px;
+}
+
+.push-status-card small {
+    display: block;
+    margin-top: 5px;
+
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.push-status-card.enabled {
+    border-color: rgba(52,211,153,0.25);
+}
+
+.push-status-card.enabled .push-status-icon {
+    background: rgba(52,211,153,0.12);
+    color: var(--green);
+}
+
+
+/* =========================================================
+   CONNECTION STATUS
+   ========================================================= */
+
+.connection-status {
+    transition: color 0.25s ease;
+}
+
+.connection-status.connecting .status-dot {
+    background: var(--orange);
+    animation: pulse 1.5s infinite;
+}
+
+.connection-status.offline .status-dot {
+    background: var(--red);
+}
+
+.connection-status.online .status-dot {
+    background: var(--green);
+}
+
+
+/* =========================================================
+   TOAST EXTENSIONS
+   ========================================================= */
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast-icon {
+    width: 25px;
+    height: 25px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.07);
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.toast.removing {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+
+/* =========================================================
+   LOADING STATES
+   ========================================================= */
+
+.loading-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 30px;
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.loading-spinner {
+    width: 19px;
+    height: 19px;
+
+    border: 2px solid rgba(255,255,255,0.10);
+    border-top-color: var(--cyan);
+
+    border-radius: 50%;
+
+    animation: spin 0.8s linear infinite;
+}
+
+.skeleton {
+    position: relative;
+    overflow: hidden;
+
+    background: rgba(255,255,255,0.05);
+    border-radius: 9px;
+}
+
+.skeleton::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    transform: translateX(-100%);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.07),
+        transparent
+    );
+
+    animation: shimmer 1.6s infinite;
+}
+
+
+/* =========================================================
+   ACCOUNT COMPONENTS
+   ========================================================= */
+
+.account-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.account-info .user-avatar {
+    width: 48px;
+    height: 48px;
+}
+
+.account-info strong {
+    display: block;
+    font-size: 13px;
+}
+
+.account-info small {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+.reminder-checkbox:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+
+    .reminder-actions {
+        gap: 2px;
+    }
+
+    .reminder-action {
+        width: 29px;
+        height: 29px;
+    }
+
+    .shared-item {
+        flex-wrap: wrap;
+    }
+
+    .participant-avatar {
+        width: 24px;
+        height: 24px;
+    }
+
+    .calendar-weekday {
+        font-size: 8px;
+        padding: 8px 2px;
+    }
+
+    .calendar-day-indicator {
+        top: 5px;
+        right: 5px;
+        min-width: 14px;
+        height: 14px;
+        font-size: 8px;
+    }
+
+    .calendar-day.today .calendar-day-number {
+        width: 20px;
+        height: 20px;
+        margin: -3px 0 0 -3px;
+    }
+
+    .calendar-week-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-week-column {
+        min-height: auto;
+    }
+
+    .calendar-week-header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 10px 12px;
+    }
+
+    .calendar-timeline-row {
+        grid-template-columns: 52px minmax(0, 1fr);
+    }
+
+    .search-box {
+        max-width: 100%;
+        flex-basis: 100%;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .skeleton::after,
+    .loading-spinner,
+    .connection-status .status-dot {
+        animation: none !important;
+    }
+
+}

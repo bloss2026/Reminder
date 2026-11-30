@@ -1,0 +1,9 @@
+
+project_id = "remindr"
+
+[functions.send-reminders]
+enabled = true
+verify_jwt = false
+
+[db]
+major_version = 15

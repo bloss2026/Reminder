@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="theme-color" content="#050b16">
+    <meta name="description"
+          content="REMINDR – Dein persönlicher Erinnerungsassistent.">
+
+    <title>REMINDR – Smart Reminder</title>
+
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./assets/icons/icon-192.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/animations.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- Hintergrund -->
+    <div class="ambient-background">
+        <div class="ambient-glow glow-one"></div>
+        <div class="ambient-glow glow-two"></div>
+        <div class="ambient-grid"></div>
+    </div>
+
+    <!-- APP SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="icon-bell">◈</i>
+            </div>
+
+            <div class="brand-text">
+                <span>REMINDR</span>
+                <small>SMART ASSISTANT</small>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+
+            <span class="sidebar-label">WORKSPACE</span>
+
+            <nav class="main-navigation">
+
+                <button class="nav-item active"
+                        data-view="dashboard">
+                    <span class="nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </button>
+
+                <button class="nav-item"
+                        data-view="reminders">
+                    <span class="nav-icon">◷</span>
+                    <span>Alle Erinnerungen</span>
+                    <span class="nav-count"
+                          id="reminder-count">0</span>
+                </button>
+
+                <button class="nav-item"
+                        data-view="calendar">
+                    <span class="nav-icon">▦</span>
+                    <span>Kalender</span>
+                </button>
+
+                <button class="nav-item"
+                        data-view="shared">
+                    <span class="nav-icon">♧</span>
+                    <span>Gemeinsam</span>
+                </button>
+
+                <button class="nav-item"
+                        data-view="completed">
+                    <span class="nav-icon">✓</span>
+                    <span>Erledigt</span>
+                </button>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-section categories-section">
+
+            <span class="sidebar-label">KATEGORIEN</span>
+
+            <div class="category-list">
+
+                <button class="category-item"
+                        data-category="personal">
+                    <span class="category-dot blue"></span>
+                    Persönlich
+                </button>
+
+                <button class="category-item"
+                        data-category="work">
+                    <span class="category-dot cyan"></span>
+                    Arbeit
+                </button>
+
+                <button class="category-item"
+                        data-category="health">
+                    <span class="category-dot purple"></span>
+                    Gesundheit
+                </button>
+
+                <button class="category-item"
+                        data-category="family">
+                    <span class="category-dot orange"></span>
+                    Familie
+                </button>
+
+                <button class="category-item"
+                        data-category="shopping">
+                    <span class="category-dot cyan"></span>
+                    Einkaufen
+                </button>
+
+                <button class="category-item"
+                        data-category="other">
+                    <span class="category-dot orange"></span>
+                    Sonstiges
+                </button>
+
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <button class="nav-item"
+                    data-view="settings">
+                <span class="nav-icon">⚙</span>
+                Einstellungen
+            </button>
+
+            <div class="sidebar-user">
+
+                <div class="user-avatar" id="sidebar-avatar">
+                    ?
+                </div>
+
+                <div class="user-information">
+                    <strong id="sidebar-user-name">
+                        Nicht angemeldet
+                    </strong>
+                    <small id="sidebar-user-email">
+                        Gastmodus
+                    </small>
+                </div>
+
+                <button class="user-menu-button"
+                        id="account-button"
+                        aria-label="Konto">
+                    ⋯
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- HAUPTINHALT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="icon-button mobile-menu-button"
+                        id="menu-toggle"
+                        aria-label="Menü öffnen">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <span class="breadcrumb-divider">/</span>
+                    <strong id="current-page-title">
+                        Dashboard
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="connection-status"
+                     id="connection-status">
+                    <span class="status-dot"></span>
+                    <span>Offline</span>
+                </div>
+
+                <button class="icon-button notification-button"
+                        id="notification-button"
+                        aria-label="Benachrichtigungen aktivieren">
+                    ♧
+                </button>
+
+                <button class="primary-button"
+                        id="top-create-button">
+                    <span>＋</span>
+                    <span>Neue Erinnerung</span>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section class="view active"
+                 id="view-dashboard">
+
+            <div class="welcome-section">
+
+                <div>
+                    <div class="eyebrow">
+                        YOUR PERSONAL ASSISTANT
+                    </div>
+
+                    <h1>
+                        Alles im Blick.
+                        <span>Jederzeit.</span>
+                    </h1>
+
+                    <p id="welcome-message">
+                        Willkommen bei REMINDR.
+                        Was steht heute an?
+                    </p>
+                </div>
+
+                <div class="welcome-date">
+                    <span id="current-weekday">Heute</span>
+                    <strong id="current-date">--.--.----</strong>
+                </div>
+
+            </div>
+
+
+            <!-- STATISTIKEN -->
+            <div class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-icon blue-icon">◷</div>
+
+                    <div class="stat-content">
+                        <span>Heute fällig</span>
+                        <strong id="stat-today">0</strong>
+                        <small>Erinnerungen</small>
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon cyan-icon">◉</div>
+
+                    <div class="stat-content">
+                        <span>Demnächst</span>
+                        <strong id="stat-upcoming">0</strong>
+                        <small>Geplant</small>
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon purple-icon">✓</div>
+
+                    <div class="stat-content">
+                        <span>Erledigt</span>
+                        <strong id="stat-completed">0</strong>
+                        <small>Abgeschlossen</small>
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon orange-icon">!</div>
+
+                    <div class="stat-content">
+                        <span>Überfällig</span>
+                        <strong id="stat-overdue">0</strong>
+                        <small>Benötigen Aufmerksamkeit</small>
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- DASHBOARD INHALT -->
+            <div class="dashboard-grid">
+
+                <section class="panel reminders-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="eyebrow">
+                                YOUR SCHEDULE
+                            </span>
+
+                            <h2>Meine Erinnerungen</h2>
+                        </div>
+
+                        <button class="text-button"
+                                data-view="reminders">
+                            Alle anzeigen →
+                        </button>
+
+                    </div>
+
+                    <div class="reminder-list"
+                         id="dashboard-reminders">
+
+                        <div class="empty-state">
+                            <div class="empty-icon">◷</div>
+                            <h3>Noch nichts geplant</h3>
+                            <p>
+                                Erstelle deine erste Erinnerung.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <section class="panel quick-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">
+                                QUICK ACCESS
+                            </span>
+                            <h2>Schnellzugriff</h2>
+                        </div>
+                    </div>
+
+                    <button class="quick-action"
+                            id="quick-create">
+                        <span class="quick-action-icon">＋</span>
+                        <span>
+                            <strong>Neue Erinnerung</strong>
+                            <small>Etwas Wichtiges festhalten</small>
+                        </span>
+                        <span class="quick-arrow">→</span>
+                    </button>
+
+                    <button class="quick-action"
+                            id="quick-shared">
+                        <span class="quick-action-icon cyan-icon">♧</span>
+                        <span>
+                            <strong>Gemeinsam erinnern</strong>
+                            <small>Aufgabe mit jemandem teilen</small>
+                        </span>
+                        <span class="quick-arrow">→</span>
+                    </button>
+
+                    <button class="quick-action"
+                            id="quick-notifications">
+                        <span class="quick-action-icon purple-icon">♧</span>
+                        <span>
+                            <strong>Benachrichtigungen</strong>
+                            <small>Push-Funktion einrichten</small>
+                        </span>
+                        <span class="quick-arrow">→</span>
+                    </button>
+
+                </section>
+
+            </div>
+
+
+            <!-- GEMEINSAME ERINNERUNGEN -->
+            <section class="panel shared-preview">
+
+                <div class="panel-header">
+
+                    <div>
+                        <span class="eyebrow">
+                            TEAMWORK
+                        </span>
+                        <h2>Gemeinsame Erinnerungen</h2>
+                    </div>
+
+                    <button class="text-button"
+                            data-view="shared">
+                        Mehr anzeigen →
+                    </button>
+
+                </div>
+
+                <div id="shared-preview-list"
+                     class="shared-list">
+
+                    <div class="empty-state">
+                        <p>
+                            Hier erscheinen deine geteilten Erinnerungen.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ALLE ERINNERUNGEN -->
+        <section class="view"
+                 id="view-reminders">
+
+            <div class="page-heading">
+
+                <div>
+                    <span class="eyebrow">OVERVIEW</span>
+                    <h1>Alle Erinnerungen</h1>
+                    <p>Deine persönliche Aufgabenübersicht.</p>
+                </div>
+
+                <button class="primary-button"
+                        data-open-create>
+                    ＋ Neue Erinnerung
+                </button>
+
+            </div>
+
+            <div class="reminders-toolbar">
+
+                <div class="filter-bar">
+
+                    <button class="filter-button active"
+                            data-filter="all">Alle</button>
+
+                    <button class="filter-button"
+                            data-filter="today">Heute</button>
+
+                    <button class="filter-button"
+                            data-filter="upcoming">Demnächst</button>
+
+                    <button class="filter-button"
+                            data-filter="overdue">Überfällig</button>
+
+                </div>
+
+                <div class="search-box">
+                    <input type="search"
+                           id="reminder-search"
+                           data-reminder-search
+                           placeholder="Erinnerungen durchsuchen..."
+                           aria-label="Erinnerungen durchsuchen">
+                </div>
+
+            </div>
+
+            <div class="active-category-banner"
+                 id="active-category-banner"
+                 hidden>
+                <span>Kategorie: <strong id="active-category-label"></strong></span>
+                <button type="button"
+                        class="text-button"
+                        id="reset-category-filter">
+                    Alle Kategorien
+                </button>
+            </div>
+
+            <div class="reminder-list full-list"
+                 id="all-reminders-list">
+            </div>
+
+        </section>
+
+
+        <!-- KALENDER -->
+        <section class="view"
+                 id="view-calendar">
+
+            <div class="page-heading">
+
+                <div>
+                    <span class="eyebrow">PLANNING</span>
+                    <h1>Kalender</h1>
+                    <p>Monats-, Wochen- und Tagesübersicht auf einen Blick.</p>
+                </div>
+
+                <div class="calendar-toolbar">
+                    <div class="calendar-view-switch"
+                         role="tablist"
+                         aria-label="Kalenderansicht">
+                        <button type="button"
+                                class="filter-button active"
+                                data-calendar-view="month">
+                            Monat
+                        </button>
+                        <button type="button"
+                                class="filter-button"
+                                data-calendar-view="week">
+                            Woche
+                        </button>
+                        <button type="button"
+                                class="filter-button"
+                                data-calendar-view="day">
+                            Tag
+                        </button>
+                    </div>
+
+                    <button type="button"
+                            class="secondary-button"
+                            id="calendar-today">
+                        Heute
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="panel calendar-panel">
+
+                <div class="calendar-header">
+
+                    <button class="icon-button"
+                            id="calendar-prev"
+                            aria-label="Zurück">
+                        ←
+                    </button>
+
+                    <h2 id="calendar-month">Monat Jahr</h2>
+
+                    <button class="icon-button"
+                            id="calendar-next"
+                            aria-label="Weiter">
+                        →
+                    </button>
+
+                </div>
+
+                <div class="calendar-grid"
+                     id="calendar-grid">
+                </div>
+
+                <div id="calendar-day-details"
+                     class="calendar-details">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GEMEINSAM -->
+        <section class="view"
+                 id="view-shared">
+
+            <div class="page-heading">
+
+                <div>
+                    <span class="eyebrow">TOGETHER</span>
+                    <h1>Gemeinsam</h1>
+                    <p>Erinnerungen mit anderen teilen.</p>
+                </div>
+
+                <button class="primary-button"
+                        id="invite-button">
+                    ＋ Person einladen
+                </button>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Geteilte Erinnerungen</h2>
+                </div>
+
+                <div id="shared-reminders-list"
+                     class="shared-list">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ERLEDIGT -->
+        <section class="view"
+                 id="view-completed">
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">ARCHIVE</span>
+                    <h1>Erledigt</h1>
+                    <p>Das hast du bereits geschafft.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div id="completed-list"
+                     class="reminder-list">
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- EINSTELLUNGEN -->
+        <section class="view"
+                 id="view-settings">
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">PREFERENCES</span>
+                    <h1>Einstellungen</h1>
+                    <p>Verwalte deine REMINDR-App.</p>
+                </div>
+            </div>
+
+            <div class="settings-grid">
+
+                <div class="panel settings-card">
+                    <h2>Benachrichtigungen</h2>
+                    <p>Push-Benachrichtigungen konfigurieren.</p>
+
+                    <button class="primary-button"
+                            id="settings-push-button">
+                        Benachrichtigungen aktivieren
+                    </button>
+
+                    <p id="push-status">
+                        Status wird überprüft.
+                    </p>
+                </div>
+
+                <div class="panel settings-card">
+                    <h2>Benutzerkonto</h2>
+                    <p id="settings-account-info">
+                        Nicht angemeldet.
+                    </p>
+
+                    <button class="secondary-button"
+                            id="settings-account-button">
+                        Anmelden / Registrieren
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-navigation">
+
+        <button class="mobile-nav-item active"
+                data-view="dashboard">
+            <span>⌂</span>
+            <small>Home</small>
+        </button>
+
+        <button class="mobile-nav-item"
+                data-view="reminders">
+            <span>◷</span>
+            <small>Erinnerungen</small>
+        </button>
+
+        <button class="mobile-add-button"
+                id="mobile-create">
+            ＋
+        </button>
+
+        <button class="mobile-nav-item"
+                data-view="calendar">
+            <span>▦</span>
+            <small>Kalender</small>
+        </button>
+
+        <button class="mobile-nav-item"
+                data-view="shared">
+            <span>♧</span>
+            <small>Gemeinsam</small>
+        </button>
+
+    </nav>
+
+</div>
+
+
+<!-- NEUE ERINNERUNG MODAL -->
+<div class="modal-overlay"
+     id="reminder-modal"
+     aria-hidden="true">
+
+    <div class="modal modal-large">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="eyebrow">CREATE NEW</span>
+                <h2>Neue Erinnerung</h2>
+            </div>
+
+            <button class="modal-close"
+                    data-close-modal
+                    aria-label="Schließen">
+                ×
+            </button>
+
+        </div>
+
+        <form id="reminder-form">
+
+            <div class="form-group">
+                <label for="reminder-title">
+                    Titel
+                </label>
+
+                <input type="text"
+                       id="reminder-title"
+                       name="title"
+                       placeholder="Was möchtest du nicht vergessen?"
+                       maxlength="120"
+                       required>
+            </div>
+
+            <div class="form-group">
+
+                <label for="reminder-description">
+                    Beschreibung
+                </label>
+
+                <textarea id="reminder-description"
+                          name="description"
+                          placeholder="Weitere Informationen..."
+                          rows="3"></textarea>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="reminder-date">Datum</label>
+
+                    <input type="date"
+                           id="reminder-date"
+                           name="date"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reminder-time">Uhrzeit</label>
+
+                    <input type="time"
+                           id="reminder-time"
+                           name="time"
+                           required>
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="reminder-category">
+                        Kategorie
+                    </label>
+
+                    <select id="reminder-category"
+                            name="category">
+
+                        <option value="personal">Persönlich</option>
+                        <option value="work">Arbeit</option>
+                        <option value="health">Gesundheit</option>
+                        <option value="family">Familie</option>
+                        <option value="shopping">Einkaufen</option>
+                        <option value="other">Sonstiges</option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reminder-priority">
+                        Priorität
+                    </label>
+
+                    <select id="reminder-priority"
+                            name="priority">
+
+                        <option value="normal">Normal</option>
+                        <option value="high">Hoch</option>
+                        <option value="urgent">Dringend</option>
+
+                    </select>
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="reminder-repeat">
+                    Wiederholung
+                </label>
+
+                <select id="reminder-repeat"
+                        name="repeat">
+
+                    <option value="none">Keine</option>
+                    <option value="daily">Täglich</option>
+                    <option value="weekly">Wöchentlich</option>
+                    <option value="monthly">Monatlich</option>
+                    <option value="yearly">Jährlich</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="reminder-type">
+                    Erinnerungstyp
+                </label>
+
+                <select id="reminder-type"
+                        name="type">
+
+                    <option value="personal">
+                        Nur für mich
+                    </option>
+
+                    <option value="shared">
+                        Mit einer Person teilen
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group"
+                 id="recipient-group"
+                 hidden>
+
+                <label for="reminder-recipient">
+                    E-Mail des Empfängers
+                </label>
+
+                <input type="email"
+                       id="reminder-recipient"
+                       name="recipient"
+                       placeholder="person@example.com">
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button type="button"
+                        class="secondary-button"
+                        data-close-modal>
+                    Abbrechen
+                </button>
+
+                <button type="submit"
+                        class="primary-button"
+                        id="save-reminder-button">
+                    Erinnerung speichern
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- LOGIN / REGISTRIERUNG MODAL -->
+<div class="modal-overlay"
+     id="auth-modal"
+     aria-hidden="true">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="eyebrow">WELCOME TO REMINDR</span>
+                <h2 id="auth-title">Willkommen zurück</h2>
+            </div>
+
+            <button class="modal-close"
+                    data-close-modal>
+                ×
+            </button>
+
+        </div>
+
+        <form id="auth-form">
+
+            <div class="form-group"
+                 id="auth-name-group"
+                 hidden>
+
+                <label for="auth-name">Name</label>
+
+                <input type="text"
+                       id="auth-name"
+                       autocomplete="name"
+                       placeholder="Dein Name">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="auth-email">E-Mail</label>
+
+                <input type="email"
+                       id="auth-email"
+                       autocomplete="email"
+                       placeholder="name@example.com"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="auth-password">Passwort</label>
+
+                <input type="password"
+                       id="auth-password"
+                       autocomplete="current-password"
+                       minlength="8"
+                       placeholder="Mindestens 8 Zeichen"
+                       required>
+
+            </div>
+
+            <p class="form-error"
+               id="auth-error"
+               role="alert"></p>
+
+            <button type="submit"
+                    class="primary-button full-width"
+                    id="auth-submit">
+                Anmelden
+            </button>
+
+        </form>
+
+        <div class="auth-switch">
+
+            <span id="auth-switch-text">
+                Noch kein Konto?
+            </span>
+
+            <button type="button"
+                    class="text-button"
+                    id="auth-switch-button">
+                Registrieren
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PERSON EINLADEN -->
+<div class="modal-overlay"
+     id="invite-modal"
+     aria-hidden="true">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="eyebrow">SHARED WORKSPACE</span>
+                <h2>Person einladen</h2>
+            </div>
+
+            <button class="modal-close"
+                    data-close-modal>
+                ×
+            </button>
+
+        </div>
+
+        <form id="invite-form">
+
+            <div class="form-group">
+
+                <label for="invite-email">
+                    E-Mail-Adresse
+                </label>
+
+                <input type="email"
+                       id="invite-email"
+                       placeholder="person@example.com"
+                       required>
+
+            </div>
+
+            <p class="form-hint">
+                Die eingeladene Person benötigt ein REMINDR-Konto.
+            </p>
+
+            <div class="form-actions">
+
+                <button type="button"
+                        class="secondary-button"
+                        data-close-modal>
+                    Abbrechen
+                </button>
+
+                <button type="submit"
+                        class="primary-button">
+                    Einladung senden
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+<div class="toast-container"
+     id="toast-container"
+     aria-live="polite">
+</div>
+
+
+<!-- APP SCRIPTS -->
+<script type="module" src="./js/app.js"></script>
+
+</body>
+</html>
